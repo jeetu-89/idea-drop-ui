@@ -1,5 +1,6 @@
 import {
   HeadContent,
+  Link,
   Outlet,
   createRootRoute,
   createRootRouteWithContext,
@@ -26,6 +27,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     ],
   }),
   component: RootLayout,
+  notFoundComponent: NotFound,
 });
 
 function RootLayout() {
@@ -49,6 +51,18 @@ function RootLayout() {
           },
         ]}
       />
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="flex flex-col justify-center items-center py-24">
+      <h1 className="text-8xl font-bold text-gray-700">404</h1>
+      <p className="mt-4 text-lg text-gray-500">Oops! The page you are looking for does not exist</p>
+      <Link to="/" className="mt-4 bg-blue-500 text-gray-200 rounded-lg px-4 py-2 font-medium hover:bg-blue-600 active:scale-102 hover:scale-105 transition">
+        Go Back Home
+      </Link>
     </div>
   );
 }
