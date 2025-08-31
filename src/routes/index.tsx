@@ -3,6 +3,7 @@ import { Lightbulb } from "lucide-react";
 import { ideasQueryOption } from "@/api/queryOptions";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import IdeaCard from "@/components/IdeaCard";
 
 export const Route = createFileRoute("/")({
   loader: ({ context: { queryClient } }) => {
@@ -35,20 +36,7 @@ function App() {
           <h2 className="text-2xl font-semibold mb-4 text-gray-800">Latest Ideas</h2>
           <ul className="space-y-4">
             {latestIdeas.map((idea) => (
-              <li
-                key={idea.id}
-                className="border rounded p-2 border-gray-300 shadow"  
-              >
-                <h3 className="font-semibold">{idea.title}</h3>
-                <p className="text-sm text-gray-600 mb-1">{idea.summary}</p>
-                <Link 
-                  to="/ideas/$ideaId" 
-                  params={{ ideaId: idea.id }}
-                  className="text-blue-500 hover:underline hover:text-blue-600"
-                >
-                  Read more
-                </Link>
-              </li>
+              <IdeaCard idea={idea} key={idea.id} button={false}/>
             ))}
           </ul>
           <Link to="/ideas" className="bg-blue-500 text-white block rounded text-center mt-4 px-4 py-1 hover:bg-blue-600 hover:scale-102 active:scale-101 transition">View All Ideas</Link>
