@@ -2,12 +2,12 @@ import {
   HeadContent,
   Link,
   Outlet,
-  createRootRoute,
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanstackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
+import {ReactQueryDevtools} from "@tanstack/react-query-devtools"
 import Header from "@/components/Header";
 
 type RouterContext = {
@@ -51,6 +51,7 @@ function RootLayout() {
           },
         ]}
       />
+      <ReactQueryDevtools initialIsOpen={false} position="bottom" />
     </div>
   );
 }
