@@ -1,20 +1,54 @@
+import { createIdea } from "@/api/backend";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import React, { useState } from "react";
 
 export const Route = createFileRoute("/ideas/new/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const queryClient = useQueryClient();
+
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
   const [description, setDescription] = useState("");
-  const [tags, setTags] = useState('');
+  const [tags, setTags] = useState("");
+
+  const { mutateAsync, isPending } = useMutation({
+    mutationFn: createIdea,
+  });
+
+  //func
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!title.trim() || !summary.trim() || !description.trim()) {
+      alert("Please fill all form field");
+      return;
+    }
+    try {
+      await mutateAsync({
+        title,
+        summary,
+        description,
+        tags: tags
+          .split(",")
+          .map((tag) => tag.trim())
+          .filter((tag) => tag != ""),
+      });
+      await queryClient.invalidateQueries({ queryKey: ["ideas"] });
+      navigate({ to: "/ideas" });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Unknown Error occured";
+      alert("Unable to post the idea " + message);
+    }
+  };
 
   return (
     <div className="space-y-6">
-      <form className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label
             className="block mb-1 text-gray-700 font-medium"
@@ -78,13 +112,14 @@ function RouteComponent() {
             className="block w-full border px-2 py-2 border-gray-300 rounded focus:outline-0 focus:ring-2 focus:ring-blue-500"
           />
         </div>
+        <button
+          type="submit"
+          disabled={isPending}
+          className="bg-blue-500 text-white px-4 py-2 w-full text-center cursor-pointer hover:bg-blue-600 font-medium rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isPending ? "Creating..." : "Create Idea"}
+        </button>
       </form>
-      <button
-        type="submit"
-        className="bg-blue-500 text-white px-4 py-2 w-full text-center cursor-pointer hover:bg-blue-600 font-medium rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        Create Idea
-      </button>
     </div>
   );
 }
