@@ -1,4 +1,5 @@
 import { fetchIdea, updateIdea } from "@/api/backend";
+import { ideaQueryOptions } from "@/api/queryOptions";
 import {
   useMutation,
   useQueryClient,
@@ -8,6 +9,9 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import React, { useState } from "react";
 
 export const Route = createFileRoute("/ideas/$ideaId/edit")({
+  loader: async ({ params: { ideaId }, context: { queryClient } }) => {
+    return await queryClient.ensureQueryData(ideaQueryOptions(ideaId));
+  },
   component: RouteComponent,
 });
 
@@ -16,10 +20,7 @@ function RouteComponent() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  const { data: idea } = useSuspenseQuery({
-    queryKey: ["idea", ideaId],
-    queryFn: () => fetchIdea(ideaId),
-  });
+  const { data: idea } = useSuspenseQuery(ideaQueryOptions(ideaId));
 
   //states
   const [title, setTitle] = useState(idea.title);
