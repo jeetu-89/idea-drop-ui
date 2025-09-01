@@ -71,6 +71,55 @@
         "ai"
       ],
       "createdAt": "2025-04-24T13:10:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Micro-SaaS for Freelancers",
+      "summary": "A personal dashboard to manage freelance work. Highly customizable product.",
+      "description": "A lightweight SaaS platform that helps freelancers track their clients, invoices, contracts, and income in one place. Built specifically for solopreneurs who don’t need bulky CRM tools but want visibility into their business and finances. Includes tax estimates, recurring invoice reminders, and expense logging.",
+      "tags": [
+        "freelance",
+        "saas",
+        "tools"
+      ],
+      "createdAt": "2025-09-01T10:27:34.782Z"
+    },
+    {
+      "id": "3",
+      "title": "Micro-SaaS for Freelancers",
+      "summary": "A personal dashboard to manage freelance work.Highly custmizable",
+      "description": "A lightweight SaaS platform that helps freelancers track their clients, invoices, contracts, and income in one place. Built specifically for solopreneurs who don’t need bulky CRM tools but want visibility into their business and finances. Includes tax estimates, recurring invoice reminders, and expense logging.",
+      "tags": [
+        "freelance",
+        "saas",
+        "tools"
+      ],
+      "createdAt": "2025-09-01T10:28:55.980Z"
+    },
+    {
+      "id": "3",
+      "title": "Micro-SaaS for Freelancers",
+      "summary": "A personal dashboard to manage freelance work.",
+      "description": " Chill dude, A lightweight SaaS platform that helps freelancers track their clients, invoices, contracts, and income in one place. Built specifically for solopreneurs who don’t need bulky CRM tools but want visibility into their business and finances. Includes tax estimates, recurring invoice reminders, and expense logging.",
+      "tags": [
+        "freelance",
+        "saas",
+        "tools"
+      ],
+      "createdAt": "2025-09-01T10:29:11.214Z"
+    },
+    {
+      "id": "3",
+      "title": "Micro-SaaS for Freelancers",
+      "summary": "A personal dashboard to manage freelance work.",
+      "description": "A lightweight SaaS platform that helps freelancers track their clients, invoices, contracts, and income in one place. Built specifically for solopreneurs who don’t need bulky CRM tools but want visibility into their business and finances. Includes tax estimates, recurring invoice reminders, and expense logging.",
+      "tags": [
+        "freelance",
+        "saas",
+        "tools",
+        "chill"
+      ],
+      "createdAt": "2025-09-01T10:29:33.509Z"
     }
   ]
 }

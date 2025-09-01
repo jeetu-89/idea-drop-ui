@@ -1,6 +1,6 @@
 import { createIdea } from "@/api/backend";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import React, { useState } from "react";
 
 export const Route = createFileRoute("/ideas/new/")({
@@ -48,6 +48,15 @@ function RouteComponent() {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-between items-center">
+              <h1 className="font-semibold text-xl">Create New Idea</h1>
+              <Link
+                className="text-blue-500 hover:text-blue-600 hover:underline"
+                to="/ideas"
+              >
+                ← Back To Ideas
+              </Link>
+            </div>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label

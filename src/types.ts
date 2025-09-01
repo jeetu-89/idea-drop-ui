@@ -6,4 +6,5 @@ export type Idea = {
   summary: string;
   tags: string[];
   createdAt: string;
+  updatedAt?: string
 };

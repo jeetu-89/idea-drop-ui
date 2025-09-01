@@ -45,13 +45,17 @@ function RouteComponent() {
   return (
     <div className="p-4">
       <Link
-        className="text-blue-400 hover:text-blue-600 transition underline"
+        className="text-blue-400 hover:text-blue-600 transition hover:underline"
         to="/ideas"
       >
-        Back to Ideas
+        ← Back to Ideas
       </Link>
       <h2 className="text-2xl font-bold mt-2">{idea.title}</h2>
       <p className="mt-2">{idea.description}</p>
+
+      {/* Edit Link */}
+      <Link className="px-4 py-2 mr-2 bg-yellow-500 rounded text-white text-sm font-medium hover:bg-yellow-600 transition" to="/ideas/$ideaId/edit" params={{ideaId}} >Edit</Link>
+      {/* Delete button */}
       <button
         disabled={isPending}
         onClick={handleDelete}
