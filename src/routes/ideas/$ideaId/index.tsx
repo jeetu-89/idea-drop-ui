@@ -1,7 +1,12 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import {
+  useMutation,
+  useQueryClient,
+  useSuspenseQuery,
+} from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { ideaQueryOptions } from "@/api/queryOptions";
+import { deleteIdea } from "@/api/backend";
 
 export const Route = createFileRoute("/ideas/$ideaId/")({
   loader: async ({ params, context: { queryClient } }) => {
@@ -11,8 +16,32 @@ export const Route = createFileRoute("/ideas/$ideaId/")({
 });
 
 function RouteComponent() {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
   const { ideaId } = Route.useParams();
   const { data: idea } = useSuspenseQuery(ideaQueryOptions(ideaId));
+
+  //mutation
+  const { mutateAsync: deleteMutate, isPending } = useMutation({
+    mutationFn: deleteIdea,
+  });
+
+  const handleDelete = async () => {
+    const confirmDelete = window.confirm(
+      "Are you sure, You want to delete this idea?"
+    );
+    if (!confirmDelete) return;
+    try {
+      await deleteMutate(ideaId);
+      await queryClient.invalidateQueries({ queryKey: ["ideas"] });
+      navigate({ to: "/ideas" });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "With Unknown Error";
+      alert("Unable to delete idea " + message);
+    }
+  };
   return (
     <div className="p-4">
       <Link
@@ -23,6 +52,13 @@ function RouteComponent() {
       </Link>
       <h2 className="text-2xl font-bold mt-2">{idea.title}</h2>
       <p className="mt-2">{idea.description}</p>
+      <button
+        disabled={isPending}
+        onClick={handleDelete}
+        className="bg-red-600 text-white rounded px-4 py-2 text-sm font-medium mt-2 hover:bg-red-700 transition cursor-pointer disabled:opacity-50 disabled:bg-red-700 disabled:cursor-not-allowed"
+      >
+        {isPending ? "Deleting..." : "Delete"}
+      </button>
     </div>
   );
 }
