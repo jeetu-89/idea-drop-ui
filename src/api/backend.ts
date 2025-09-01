@@ -31,3 +31,20 @@ export const createIdea = async (newIdea: {
 export const deleteIdea = async (ideaId: string) => {
   await api.delete(`/ideas/${ideaId}`);
 };
+
+export const updateIdea = async (
+  ideaId: string,
+  updatedIdea: {
+    title: string;
+    summary: string;
+    description: string;
+    tags: string[];
+    createdAt: string;
+  }
+): Promise<Idea> => {
+  const res = await api.put(`/ideas/${ideaId}`, {
+    ...updatedIdea,
+    updatedAt: new Date().toISOString(),
+  });
+  return res.data;
+};

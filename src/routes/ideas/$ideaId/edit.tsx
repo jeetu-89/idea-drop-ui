@@ -1,7 +1,11 @@
-import { fetchIdea } from "@/api/backend";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { fetchIdea, updateIdea } from "@/api/backend";
+import {
+  useMutation,
+  useQueryClient,
+  useSuspenseQuery,
+} from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import React, { useState } from "react";
 
 export const Route = createFileRoute("/ideas/$ideaId/edit")({
   component: RouteComponent,
@@ -9,8 +13,10 @@ export const Route = createFileRoute("/ideas/$ideaId/edit")({
 
 function RouteComponent() {
   const { ideaId } = Route.useParams();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
-  const { data: idea, isPending } = useSuspenseQuery({
+  const { data: idea } = useSuspenseQuery({
     queryKey: ["idea", ideaId],
     queryFn: () => fetchIdea(ideaId),
   });
@@ -20,6 +26,38 @@ function RouteComponent() {
   const [summary, setSummary] = useState(idea.summary);
   const [description, setDescription] = useState(idea.description);
   const [tags, setTags] = useState(idea.tags.join(", "));
+
+  const { mutateAsync: updateAsync, isPending } = useMutation({
+    mutationFn: () =>
+      updateIdea(ideaId, {
+        title,
+        summary,
+        description,
+        tags: tags
+          .split(",")
+          .map((tag) => tag.trim())
+          .filter(Boolean),
+        createdAt: idea.createdAt,
+      }),
+  });
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!title.trim() || !description.trim() || !summary.trim()) {
+      alert("Please fill all form field");
+      return;
+    }
+    try {
+      await updateAsync();
+      queryClient.invalidateQueries({ queryKey: ["idea", ideaId] });
+      // queryClient.invalidateQueries({ queryKey: ["ideas"] });
+      navigate({ to: "/ideas/$ideaId", params: { ideaId } });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Unknown Error occured";
+      alert("Unable to post the idea " + message);
+    }
+  };
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -31,7 +69,7 @@ function RouteComponent() {
           ← Back To Ideas
         </Link>
       </div>
-      <form className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label
             className="block mb-1 text-gray-700 font-medium"
