@@ -36,7 +36,7 @@ function App() {
           <h2 className="text-2xl font-semibold mb-4 text-gray-800">Latest Ideas</h2>
           <ul className="space-y-4">
             {latestIdeas.map((idea) => (
-              <IdeaCard idea={idea} key={idea.id} button={false}/>
+              <IdeaCard idea={idea} key={idea._id} button={false}/>
             ))}
           </ul>
           <Link to="/ideas" className="bg-blue-500 text-white block rounded text-center mt-4 px-4 py-1 hover:bg-blue-600 hover:scale-102 active:scale-101 transition">View All Ideas</Link>
