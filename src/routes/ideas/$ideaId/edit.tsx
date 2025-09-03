@@ -1,4 +1,4 @@
-import { fetchIdea, updateIdea } from "@/api/backend";
+import { updateIdea } from "@/api/backend";
 import { ideaQueryOptions } from "@/api/queryOptions";
 import {
   useMutation,

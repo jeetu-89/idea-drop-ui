@@ -7,19 +7,13 @@ import IdeaCard from "@/components/IdeaCard";
 
 export const Route = createFileRoute("/")({
   loader: ({ context: { queryClient } }) => {
-    return queryClient.ensureQueryData(ideasQueryOption());
+    return queryClient.ensureQueryData(ideasQueryOption(3));
   },
   component: App,
 });
 
 function App() {
-  const { data: ideas } = useSuspenseQuery(ideasQueryOption());
-  const latestIdeas = ideas
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    )
-    .slice(0, 3);
+  const { data: ideas } = useSuspenseQuery(ideasQueryOption(3));
 
   return (
     <>
@@ -35,7 +29,7 @@ function App() {
         <section className="flex-1" >
           <h2 className="text-2xl font-semibold mb-4 text-gray-800">Latest Ideas</h2>
           <ul className="space-y-4">
-            {latestIdeas.map((idea) => (
+            {ideas.map((idea) => (
               <IdeaCard idea={idea} key={idea._id} button={false}/>
             ))}
           </ul>

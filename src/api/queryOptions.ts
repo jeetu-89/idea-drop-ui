@@ -8,9 +8,10 @@ export const ideaQueryOptions = (ideaId: string) => {
   });
 };
 
-export const ideasQueryOption = () => {
+export const ideasQueryOption = (limit?: number) => {
+  const lim = limit ? limit : 0;
   return queryOptions({
-    queryKey: ["ideas"],
-    queryFn: () => fetchIdeas(),
+    queryKey: ["ideas", {limit: lim}],
+    queryFn: () => fetchIdeas(lim),
   });
 };
