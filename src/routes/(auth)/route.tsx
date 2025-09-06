@@ -7,7 +7,7 @@ export const Route = createFileRoute('/(auth)')({
 })
 
 function RouteComponent() {
-  return <div className="flex flex-col sm:flex-row justify-between gap-10 py-12">
+  return <div className="flex flex-col sm:flex-row justify-between gap-10 py-10 items-center">
         <section className="flex flex-col gap-4 flex-1">
           <Lightbulb className="text-yellow-500 w-20 h-20 hover:text-yellow-400 transition" />
           <h1 className="text-4xl font-bold text-gray-800">Welcome to IdeaDrop</h1>
