@@ -26,6 +26,17 @@ const Header = () => {
             + New Idea
           </Link>
         </nav>
+        <div className='flex items-center space-x-4'>
+          <Link
+            to='/login'
+            className='text-gray-600 px-3 py-2 font-medium hover:text-gray-900 leading-none'
+          >
+          Login</Link>
+          <Link
+          className='bg-gray-100 text-gray-600 font-medium px-4 py-2 rounded-md hover:bg-gray-300 hover:text-gray-900 transition leading-none'
+          to='/register'>
+          Register</Link>
+        </div>
       </div>
     </header>
   );
