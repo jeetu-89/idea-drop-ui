@@ -6,5 +6,14 @@ export type Idea = {
   summary: string;
   tags: string[];
   createdAt: string;
-  updatedAt?: string
+  updatedAt?: string;
+};
+
+export type AuthResponseType = {
+  accessToken: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
 };

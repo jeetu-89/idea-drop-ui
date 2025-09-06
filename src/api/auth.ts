@@ -1,0 +1,28 @@
+import api from "@/lib/axios";
+import type { AuthResponseType } from "@/types";
+import { AxiosError } from "axios";
+
+export const registerUser = async ({
+  name,
+  email,
+  password,
+}: {
+  name: string;
+  email: string;
+  password: string;
+}): Promise<AuthResponseType> => {
+  try {
+    const res = await api.post("/auth/register", {
+      name,
+      email,
+      password,
+    });
+    return res.data;
+  } catch (error: unknown) {
+    const message =
+      error instanceof AxiosError
+        ? error.response?.data.message
+        : "Failed to register";
+    throw new Error(message);
+  }
+};
