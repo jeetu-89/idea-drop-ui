@@ -1,9 +1,29 @@
+import { logoutUser } from "@/api/auth";
 import { useAuth } from "@/context/AuthContext";
-import { Link } from "@tanstack/react-router";
+import { useMutation } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Lightbulb } from "lucide-react";
 
 const Header = () => {
-  const { user } = useAuth();
+  const { user, setAccessToken, setUser } = useAuth();
+  const navigate = useNavigate();
+
+  const {mutateAsync} = useMutation({
+    mutationFn: logoutUser,
+    onSuccess: ()=>{
+      navigate({to:"/"});
+      setAccessToken(null);
+      setUser(null);
+    }
+  })
+  const handleLogout = async() =>{
+    try {
+      await mutateAsync();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Failed to logout";
+      console.log(message);
+    }
+  }
   return (
     <header className="bg-white shadow">
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
@@ -49,7 +69,7 @@ const Header = () => {
           ) : (
             <>
               <span>Welcome, {user.name}</span>
-              <button className="font-medium text-red-500 hover:text-red-700 transition cursor-pointer">Logout</button>
+              <button onClick={handleLogout} className="font-medium text-red-500 hover:text-red-700 transition cursor-pointer">Logout</button>
             </>
           )}
         </div>

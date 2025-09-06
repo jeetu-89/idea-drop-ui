@@ -45,3 +45,12 @@ export const loginUser = async ({
         throw new Error(message);
     }
 };
+
+export const logoutUser = async ()=>{
+  try {
+    await api.post("/auth/logout");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to Logout";
+    throw new Error(message);
+  }
+}
