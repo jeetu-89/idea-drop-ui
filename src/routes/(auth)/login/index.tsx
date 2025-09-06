@@ -1,7 +1,7 @@
 import { loginUser } from "@/api/auth";
 import { useAuth } from "@/context/AuthContext";
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import React, { useState } from "react";
 
 export const Route = createFileRoute("/(auth)/login/")({
@@ -67,6 +67,7 @@ function LoginPage() {
         >
           {isPending ? "Logging in..." : "Log in"}
         </button>
+        <p className="text-sm text-center text-gray-600">Don't have account? {"  "} <Link className="text-blue-500 hover:text-blue-700 hover:underline transition" to="/register">Register</Link></p>
       </form>
     </div>
   );
