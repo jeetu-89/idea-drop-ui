@@ -1,8 +1,15 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { refreshAccessToken } from "@/api/auth";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 type AuthContextType = {
   accessToken: string | null;
-  setAccessToken: (token: string| null) => void;
+  setAccessToken: (token: string | null) => void;
   user: {
     id: string;
     name: string;
@@ -15,6 +22,23 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [user, setUser] = useState<AuthContextType["user"] | null>(null);
+
+  useEffect(() => {
+    const tokenGeneration = async () => {
+      try {
+        const res = await refreshAccessToken();
+        setAccessToken(res.accessToken);
+        setUser(res.user);
+      } catch (error) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : "Failed to refresh accessToken";
+        console.log(message);
+      }
+    };
+    tokenGeneration();
+  }, []);
   return (
     <AuthContext.Provider
       value={{ accessToken, setAccessToken, user, setUser }}

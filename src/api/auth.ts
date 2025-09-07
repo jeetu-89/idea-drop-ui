@@ -54,3 +54,14 @@ export const logoutUser = async ()=>{
     throw new Error(message);
   }
 }
+
+export const refreshAccessToken = async(): Promise<AuthResponseType>=>{
+  try {
+    const res = await api.post("/auth/refresh");
+    return res.data;
+
+  } catch (error) {
+    const message = error instanceof AxiosError ? error.response?.data.message : "Failed to refresh access token"
+    throw new Error(message);
+  }
+}
