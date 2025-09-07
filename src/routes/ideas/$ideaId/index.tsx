@@ -7,6 +7,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { ideaQueryOptions } from "@/api/queryOptions";
 import { deleteIdea } from "@/api/backend";
+import { useAuth } from "@/context/AuthContext";
 
 export const Route = createFileRoute("/ideas/$ideaId/")({
   loader: async ({ params, context: { queryClient } }) => {
@@ -21,7 +22,8 @@ function RouteComponent() {
 
   const { ideaId } = Route.useParams();
   const { data: idea } = useSuspenseQuery(ideaQueryOptions(ideaId));
-
+  const { user } = useAuth();
+ 
   //mutation
   const { mutateAsync: deleteMutate, isPending } = useMutation({
     mutationFn: deleteIdea,
@@ -53,16 +55,26 @@ function RouteComponent() {
       <h2 className="text-2xl font-bold mt-2">{idea.title}</h2>
       <p className="mt-2">{idea.description}</p>
 
-      {/* Edit Link */}
-      <Link className="px-4 py-2 mr-2 bg-yellow-500 rounded text-white text-sm font-medium hover:bg-yellow-600 transition" to="/ideas/$ideaId/edit" params={{ideaId}} >Edit</Link>
-      {/* Delete button */}
-      <button
-        disabled={isPending}
-        onClick={handleDelete}
-        className="bg-red-600 text-white rounded px-4 py-2 text-sm font-medium mt-2 hover:bg-red-700 transition cursor-pointer disabled:opacity-50 disabled:bg-red-700 disabled:cursor-not-allowed"
-      >
-        {isPending ? "Deleting..." : "Delete"}
-      </button>
+      {user && user.id === idea?.user && (
+        <>
+          {/* Edit Link */}
+          <Link
+            className="px-4 py-2 mr-2 bg-yellow-500 rounded text-white text-sm font-medium hover:bg-yellow-600 transition"
+            to="/ideas/$ideaId/edit"
+            params={{ ideaId }}
+          >
+            Edit
+          </Link>
+          {/* Delete button */}
+          <button
+            disabled={isPending}
+            onClick={handleDelete}
+            className="bg-red-600 text-white rounded px-4 py-2 text-sm font-medium mt-2 hover:bg-red-700 transition cursor-pointer disabled:opacity-50 disabled:bg-red-700 disabled:cursor-not-allowed"
+          >
+            {isPending ? "Deleting..." : "Delete"}
+          </button>
+        </>
+      )}
     </div>
   );
 }
