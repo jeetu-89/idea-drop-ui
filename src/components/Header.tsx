@@ -68,7 +68,7 @@ const Header = () => {
             </>
           ) : (
             <>
-              <span>Welcome, {user.name}</span>
+              <span className="hidden sm:inline-block text-gray-700 font-medium">Welcome, {user.name}</span>
               <button onClick={handleLogout} className="font-medium text-red-500 hover:text-red-700 transition cursor-pointer">Logout</button>
             </>
           )}

@@ -1,4 +1,5 @@
 import { refreshAccessToken } from "@/api/auth";
+import { setStoredAccessToken } from "@/lib/authToken";
 import {
   createContext,
   useContext,
@@ -28,6 +29,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       try {
         const res = await refreshAccessToken();
         setAccessToken(res.accessToken);
+        setStoredAccessToken(res.accessToken);
         setUser(res.user);
       } catch (error) {
         const message =
@@ -39,6 +41,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
     tokenGeneration();
   }, []);
+  useEffect(() => {
+    setStoredAccessToken(accessToken);
+  }, [accessToken]);
   return (
     <AuthContext.Provider
       value={{ accessToken, setAccessToken, user, setUser }}
